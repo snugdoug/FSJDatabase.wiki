@@ -1,4 +1,4 @@
-Welcome to the FSJDatabase wiki!
+# Welcome to the FSJDatabase wiki!
 
 # QNA
 Q: What does FSJDb or FSJDatabase mean?
