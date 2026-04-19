@@ -2,7 +2,7 @@
 
 ## Actually installing it
 
-Download the latest version from the repository, then open a terminal in the master branch.
+Download the latest version from the repository, then open a terminal in the base directory of the project.
 
 After that run:
 ```bash
