@@ -1,6 +1,8 @@
 # The basics
 
-Configuring and Initalizing:
+## Configuring and Initializing
+
+This code initializes FSJDatabase as well as configuring it: 
 ```java
 // Configuring, MUST be before the init call so it auto-detects it.
 // Characters such as /,\, etc., aren't allowed.
