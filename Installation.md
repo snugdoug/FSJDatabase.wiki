@@ -32,7 +32,7 @@ Dependency copy and paste:
 ```xml
 <dependency>
     <groupId>org.slf4j</groupId>
-    <artifactId>slf4j-reload4j</artifactId>
+    <artifactId>slf4j-api</artifactId>
     <version>2.0.17</version>
 </dependency>
 
