@@ -26,8 +26,9 @@ Congrats! You now can use FSJDatabase in a project. Though to import it with mav
 ```
 
 ## Dependencies required
+Dependencies in FSJDatabase: slf4j, reflections, and slf4j-simple.
 
-Slf4j:
+Dependency copy and paste:
 ```xml
 <dependency>
     <groupId>org.slf4j</groupId>
