@@ -17,9 +17,35 @@ mvn install:install-file -Dfile=ReplaceMeWithFSJDatabaseJarPath.jar -DgroupId=co
 
 ## How to add to a project
 Congrats! You now can use FSJDatabase in a project. Though to import it with maven you need to use this:
-
+```xml
 <dependency>
     <groupId>com.snugdoug.fsjdatabase</groupId>
     <artifactId>fsjdatabase</artifactId>
     <version>VERSION</version>
-</dependency> 
+</dependency>
+```
+
+## Dependencies required
+
+Slf4j:
+```xml
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-reload4j</artifactId>
+    <version>2.0.17</version>
+</dependency>
+
+<dependency>
+    <groupId>org.reflections</groupId>
+    <artifactId>reflections</artifactId>
+    <version>0.10</version>
+</dependency>
+
+
+<!--> RECOMMENDED, this removes the warning from the console about NOP. If you want to configure a properties file for slf4j, use something like reload4j (new version) <!-->
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-simple</artifactId>
+    <version>2.0.17</version>
+</dependency>
+```
