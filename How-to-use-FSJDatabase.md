@@ -146,4 +146,61 @@ public class ExampleClass {
     }
 ```
 
+# Advanced
 
+## ParserMap/ParserHashMap
+
+Creating a ParserMap and ParserHashMap are near the same, the only difference is insertion order (ParserMap) versus no order (ParserHashMap), its required when making one to give an impl of ParserConverter, this is required because the Parser class always returns Map<String, String>
+```java
+ParserMap parserMap = new ParserMap<key, value>(new DefaultParserConverter) {};
+```
+Now to use the special parserMap feature, also you can replace the ParserMap with ParserHashMap and it will be the same
+
+```java
+parserMap.put("key=val");
+parserMap.replaceWithParser("key", "val", "key=newVal");
+
+System.out.println("Parser(Hash) Map: " + parserMap)
+```
+
+Aside from that, near the rest of the map is the same as a normal map.
+What if I want to create a custom ParserConverter, though?
+
+Creating a Parser Converter is decently simple, this is the default:
+```java
+public class DefaultParserConverter implements ParserConverter {
+    private final Map<Class, Function<String, ?>> registry = new HashMap<>();
+
+    public DefaultParserConverter() {
+        registry.put(String.class, s -> s);
+        registry.put(Integer.class, Integer::parseInt);
+        registry.put(Long.class, Long::parseLong);
+        registry.put(Float.class, Float::parseFloat);
+        registry.put(Double.class, Double::parseDouble);
+        registry.put(Boolean.class, Boolean::parseBoolean);
+        registry.put(Byte.class, Byte::parseByte);
+        registry.put(Short.class, Short::parseShort);
+    }
+
+
+    /**
+     * Converts a type string to another type
+     *
+     * @param input      the string to convert
+     * @param targetType the target type to convert the input str to
+     * @return           returns the modified input
+     * @param <T>        This makes it so you can actually get an output
+     */
+    @Override
+    public <T> T convert(String input, TypeToken<T> targetType) {
+
+        Function<String, ?> func = registry.get(targetType.getRawType());
+
+        if (func == null) {
+            throw new UnsupportedOperationException("No converter registered for " + targetType.getRawType());
+        }
+
+        return (T) func.apply(input);
+    }
+}
+```
