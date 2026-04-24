@@ -26,7 +26,12 @@ Congrats! You now can use FSJDatabase in a project. Though to import it with mav
 ```
 
 ## Dependencies required
-Dependencies in FSJDatabase: slf4j, reflections, and slf4j-simple.
+Dependencies in FSJDatabase:
+
+* slf4j-api
+* slf4j-simple
+* reflections
+* google guava
 
 Dependency copy and paste:
 ```xml
@@ -41,6 +46,14 @@ Dependency copy and paste:
     <artifactId>reflections</artifactId>
     <version>0.10</version>
 </dependency>
+
+<dependency>
+    <groupId>com.google.guava</groupId>
+    <artifactId>guava</artifactId>
+    <version>33.6.0-jre</version>
+    <scope>compile</scope>
+</dependency>
+
 
 
 <!--> RECOMMENDED, this removes the warning from the console about NOP. If you want to configure a properties file for slf4j, use something like reload4j (new version) <!-->
