@@ -1,9 +1,9 @@
 # Welcome to the FSJDatabase wiki!
 
 # QNA
-Q: What does FSJDb or FSJDatabase mean?
+Q: What does FSJDB or FSJDatabase mean?
 
-A: File (F) Structure (S) Java (J) Database (Db)
+A: File (F) Structure (S) Java (J) Database (DB)
 
 ---------------------
 Q: What is the purpose of this?
