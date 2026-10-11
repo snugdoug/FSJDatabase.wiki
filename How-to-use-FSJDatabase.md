@@ -2,7 +2,10 @@
 
 ## Configuring and Initializing
 
-This code initializes FSJDatabase as well as configuring it: 
+>[!NOTE]
+>It is highly recommended to check out the [FSJDatabaseConfiguration](https://github.com/snugdoug/FSJDatabase/blob/master/src/main/java/com/snugdoug/fsjdatabase/data/FSJDatabaseConfiguration.java) class to see all your options!
+
+The code below shows initialization and configuration:
 ```java
 // Configuring, MUST be before the init call so it auto-detects it.
 // Characters such as /,\, etc., aren't allowed.
