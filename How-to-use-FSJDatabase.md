@@ -204,3 +204,31 @@ public class DefaultParserConverter implements ParserConverter {
     }
 }
 ```
+## TableMeta
+The [TableMeta](https://github.com/snugdoug/FSJDatabase/blob/master/src/main/java/com/snugdoug/fsjdatabase/data/annotation/TableMeta.java) class provides information about a table, this includes:
+* tableClass (SemiClass)
+* tableName (String)
+* freeTable (boolean)
+* autoIncrement (boolean)
+* columnFields (List<SemiField>)
+* columnNames (List<String>)
+* idField (SemiField)
+* getByColumnNames (Map<String>, SemiField>)
+* getFieldAnnotationsByName (Map<String>, List<String>>)
+
+The two main ways to use TableMeta are the **of** methods. These can be the paths to the meta file in the FSJDatabase structure, or be the class to analyze. For utility, the methods **toList** and **toMap** exist. 
+
+> [!IMPORTANT]
+>For getFieldAnnotations, it is not included in the toMap, as the structure writes the map. 
+>By that, I need the getFieldAnnotations to be saved differently, so I cant put it in toMap.
+
+## [SemiClass](https://github.com/snugdoug/FSJDatabase/blob/master/src/main/java/com/snugdoug/fsjdatabase/util/clazz/SemiClass.java) and [SemiField](https://github.com/snugdoug/FSJDatabase/blob/master/src/main/java/com/snugdoug/fsjdatabase/util/field/SemiField.java)
+You may be wondering why these exist, simply, it is because of the **CLI** expansion in FSJDatabase 1.4.2.
+The SemiClass behaves near like a normal class (some duplicate methods of normal class etc), except it allows FSJDatabase to create "classes" out of thin air without java saying "No."
+
+SemiField's are near the same premise of the SemiClass, I couldn't make fields out of thin air without the class, so I made the SemiField to replace the regular field. The SemiField instead of being accurate to the normal version, is just completely different.
+
+>[!NOTE]
+>Following this, the DataManager methods now support the SemiClass as their main source of information instead of the class.<br>
+>You don't have to migrate code as I override the methods to support normal classes (converting normal classes to SemiClass)
+
