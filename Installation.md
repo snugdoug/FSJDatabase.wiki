@@ -19,7 +19,7 @@ Congrats! You now can use FSJDatabase in a project. Though to import it with mav
 ```xml
 <dependency>
     <groupId>com.snugdoug.fsjdatabase</groupId>
-    <artifactId>fsjdatabase</artifactId>
+    <artifactId>FSJDatabase</artifactId>
     <version>VERSION</version>
 </dependency>
 ```
