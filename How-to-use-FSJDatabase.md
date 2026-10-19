@@ -14,7 +14,11 @@ FSJDatabaseConfiguration fsjdbConfig = new FSJDatabaseConfiguration().build("FSJ
 // Initialize fsjdb
 FSJDatabaseInitializer fsjdb = new FSJDatabaseInitializer(ExampleClass.class);
 ```
-Creating a data manager, fsjdb must be initialized to create it or it will throw a RuntimeException:
+Creating a data manager, FSJDatabase must be initialized to create it or it will throw a RuntimeException:
+```java
+JDataManager dm = new JDataManager();
+```
+Creating a legacy data manager, fsjdb must be initialized to create it or it will throw a RuntimeException:
 ```java
 DataManager data = new DataManager();
 ```
@@ -45,10 +49,128 @@ public class TableNumberOne {
 
 }
 ```
+# All CRUD examples ([NewExampleClass](https://github.com/snugdoug/FSJDatabase/blob/master/src/main/java/com/snugdoug/fsjdatabase/data/JDataManager.java))
+This portion uses snippets from NewExampleClass linked above!
+## Adding to a table
+Methods: 
+* ```addToTable(SemiClass table, LinkedHashMap<Object, Object> dataToAdd)```
+
+To add to a table, it is simple. You call the **addToTable** method in JDataManager:
+```java
+LinkedHashMap<Object, Object> dataTest1 = new LinkedHashMap<>();
+dataTest1.put("firstName", "Alice");
+dataTest1.put("lastName", "Smith");
+dataTest1.put("email", "alice@fakegmail.com");
+
+// Creating FREE TABLE data
+LinkedHashMap<Object, Object> freeTableTestData = new LinkedHashMap<>();
+freeTableTestData.put("firstName", "Alice");
+freeTableTestData.put("lastName", "Smith");
+freeTableTestData.put("email", "alice@fakegmail.com");
+freeTableTestData.put("phone", "phone_number");
+freeTableTestData.put("phone_model", "phone_model");
+freeTableTestData.put("phone_model2", "phone_model");
+freeTableTestData.put("phone_model3", "phone_model");
 
 
 
-# All CRUD examples
+// Testing without auto increment
+LinkedHashMap<Object, Object> noAutoIncrementData = new LinkedHashMap<>();
+noAutoIncrementData.put("firstName", "Alice");
+noAutoIncrementData.put("lastName", "Smith");
+noAutoIncrementData.put("email", "alice@fakegmail.com");
+noAutoIncrementData.put("id", "1"); // No 100% confirmation that it works with integers, feel free to give it a try though!
+
+try {
+    dm.addToTable(TableNumberOne.class, dataTest1); // With Auto Incrementing
+} catch (IOException e) {
+    Logger.error("Failed to add data to TableNumberOne.\n" + e);
+}
+
+try {
+    dm.addToTable(TableNumberTwo.class, noAutoIncrementData); // Without Auto Incrementing
+} catch (IOException e) {
+    Logger.error("Failed to add data to TableNumberTwo.\n" + e);
+}
+try {
+    dm.addToTable(TableNumberThree.class, freeTableTestData); // Free Table
+} catch (IOException e) {
+    Logger.error("Failed to add data to TableNumberThree.\n" + e);
+}
+
+```
+## Updating data
+Methods:
+* ```updateValueById(SemiClass table, int id, Object key, Object value)```
+* ```updateValueContaining(SemiClass table, Object key, Object value, Object newValue)```
+* ```updateById(SemiClass table, LinkedHashMap<Object, Object> data)```
+* ```updateContaining(SemiClass table, LinkedHashMap<Object, Object> searchData,  LinkedHashMap<Object, Object> data)```
+```java
+// value by id
+dm.updateValueById(TableNumberOne.class, 1, "firstName", "Jim");
+dm.updateValueById(TableNumberOne.class, 0, "firstName", "Jimmy");
+
+// value by containing
+dm.updateValueContaining(TableNumberOne.class, "firstName", "Jimmy", "NotAlice");
+
+// Updating by id
+LinkedHashMap<Object, Object> updateData = new LinkedHashMap<>();
+updateData.put("firstName", "alice#02");
+updateData.put("lastName", "ecila");
+updateData.put("emailName", "alice#02@fakegmail.com");
+updateData.put("id", "4");
+
+LinkedHashMap<Object, Object> updateData2 = new LinkedHashMap<>();
+updateData2.put("firstName", "alice#03");
+updateData2.put("lastName", "ecila");
+updateData2.put("emailName", "alice#03@fakegmail.com");
+updateData2.put("id", "5");
+
+dm.updateById(TableNumberOne.class, updateData);
+dm.updateById(TableNumberOne.class, updateData2);
+
+
+// updating by containing (kinda equals though)
+LinkedHashMap<Object, Object> newUpdateData = new LinkedHashMap<>();
+updateData.put("firstName", "Nah");
+updateData.put("lastName", "RatherNotProvideThis");
+updateData.put("emailName", "nottoday@fakegmail.com");
+updateData.put("id", "5");
+
+dm.updateContaining(TableNumberOne.class, updateData2, newUpdateData);
+```
+## Deleting Data
+Methods:
+* ```deleteById(SemiClass table, int id)```
+* ```deleteByFromIdToId(SemiClass table, int fromId, int toId)```
+* ```deleteContaining(SemiClass table, Object key, Object value)```
+```java
+dm.deleteById(TableNumberOne.class, 10);
+dm.deleteByFromIdToId(TableNumberOne.class, 6, 8);
+dm.deleteContaining(TableNumberOne.class, "firstName", "Nah");
+```
+## Finding Data
+Methods:
+* ```findById(SemiClass table, int id)```
+* ```findByValueContaining(SemiClass table, String key, String value)```
+* ```findAllValuesOfKey(SemiClass table, String key)```
+```java
+LinkedHashMap<Object, Object> result = dm.findById(TableNumberOne.class, 0);
+List<LinkedHashMap<Object, Object>> result2 = dm.findByValueContaining(TableNumberOne.class, "firstName", "alice#02");
+List<Map.Entry<Object, Object>> result3 = dm.findAllValuesOfKey(TableNumberOne.class, "firstName");
+```
+## Extra's
+Displayed examples:
+* ```Getting last record```
+```java
+// Getting last record
+int lastRecordId = JAutoIncrement.get(new SemiClass(TableNumberOne.class)) - 2;
+Logger.info("Last record ID: " + lastRecordId);
+Logger.info("Last record contents: " + FSJJsonReader.read(lastRecordId, new SemiClass(TableNumberOne.class)));
+```
+
+# All Legacy FSJDatabase CRUD examples
+
 Adding to a table:
 ```java
 // Creating the data to add
