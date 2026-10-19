@@ -51,6 +51,8 @@ public class TableNumberOne {
 ```
 # All CRUD examples ([NewExampleClass](https://github.com/snugdoug/FSJDatabase/blob/master/src/main/java/com/snugdoug/fsjdatabase/data/JDataManager.java))
 This portion uses snippets from NewExampleClass linked above!
+>[!NOTE]
+> When you see SemiClass in JDataManager, it is very likely for it to accept a **Class** too!
 ## Adding to a table
 Methods: 
 * ```addToTable(SemiClass table, LinkedHashMap<Object, Object> dataToAdd)```
@@ -160,8 +162,8 @@ List<LinkedHashMap<Object, Object>> result2 = dm.findByValueContaining(TableNumb
 List<Map.Entry<Object, Object>> result3 = dm.findAllValuesOfKey(TableNumberOne.class, "firstName");
 ```
 ## Extra's
-Displayed examples:
-* ```Getting last record```
+
+### Getting last record
 ```java
 // Getting last record
 int lastRecordId = JAutoIncrement.get(new SemiClass(TableNumberOne.class)) - 2;
@@ -273,7 +275,7 @@ public class ExampleClass {
 
 # Advanced
 
-## ParserMap/ParserHashMap
+## ParserMap/ParserHashMap (Legacy)
 
 Creating a ParserMap and ParserHashMap are near the same, the only difference is insertion order (ParserMap) versus no order (ParserHashMap), its required when making one to give an impl of ParserConverter, this is required because the Parser class always returns Map<String, String>
 ```java
@@ -354,6 +356,27 @@ The SemiClass behaves near like a normal class (some duplicate methods of normal
 SemiField's are near the same premise of the SemiClass, I couldn't make fields out of thin air without the class, so I made the SemiField to replace the regular field. The SemiField instead of being accurate to the normal version, is just completely different.
 
 >[!NOTE]
->Following this, the DataManager methods now support the SemiClass as their main source of information instead of the class.<br>
+>Following this, the JDataManager and legacy DataManager methods support the SemiClass as their main source of information instead of the class.<br>
 >You don't have to migrate code as I override the methods to support normal classes (converting normal classes to SemiClass)
 
+## [FSJJsonReader](https://github.com/snugdoug/FSJDatabase/blob/master/src/main/java/com/snugdoug/fsjdatabase/data/json/FSJJsonReader.java) and [FSJJsonWriter](https://github.com/snugdoug/FSJDatabase/blob/master/src/main/java/com/snugdoug/fsjdatabase/data/json/FSJJsonWriter.java)
+
+### FSJJsonReader
+
+The FSJJsonReader is a utility class to help read from the database.
+
+The read method looks like this:
+```java
+public static LinkedHashMap<Object, Object> read(int id, SemiClass table)
+```
+This has the id field, and the table field, each doing their respective jobs to find the file.<br>
+Then using the **Gson** library, it converts the JSON files to a LinkedHashMap<Object, Object>.
+### FSJJsonWriter
+The FSJJsonWriter is a utility class to help write to the database.
+
+The write method looks like this:
+```java
+public static void write(LinkedHashMap map, SemiClass table, int id, boolean autoIncrement)
+```
+Just like the FSJJsonReader's read method, it has an id field, and a table field. Once again doing their respective jobs.<br>
+Again, using the **Gson** library, it converts the LinkedHashMap to JSON then writes it.
