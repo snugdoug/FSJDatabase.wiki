@@ -31,13 +31,21 @@ Dependencies in FSJDatabase:
 * reflections
 * google guava
 * jline (CLI)
+* Gson
 
 Dependency copy and paste:
 ```xml
-<dependency>
+        <dependency>
         <groupId>org.reflections</groupId>
         <artifactId>reflections</artifactId>
         <version>0.10.2</version>
+            <scope>compile</scope>
+        </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/com.google.code.gson/gson -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.14.0</version>
             <scope>compile</scope>
         </dependency>
 
@@ -45,14 +53,14 @@ Dependency copy and paste:
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>33.6.0-jre</version>
+            <version>33.7.2-jre</version>
             <scope>compile</scope>
-        </dependency>
+        </dependency><!-- Source: https://mvnrepository.com/artifact/jline/jline -->
         <!-- Source: https://mvnrepository.com/artifact/org.jline/jline -->
         <dependency>
             <groupId>org.jline</groupId>
             <artifactId>jline</artifactId>
-            <version>4.0.14</version>
+            <version>4.4.5</version>
             <scope>compile</scope>
         </dependency>
 ```
