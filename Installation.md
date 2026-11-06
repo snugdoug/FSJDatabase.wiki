@@ -11,8 +11,9 @@ mvn clean package
 
 Now, still in the base directory run this to install it by **POM**:
 ```bash
-mvn install
+mvn install -DskipTests
 ```
+The reason I skip tests is as the testing DB isn't there.
 
 ## How to add to a project
 Congrats! You now can use FSJDatabase in a project. Though to import it with maven you need to use this:
