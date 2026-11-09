@@ -19,6 +19,6 @@ A: I don't know, I just woke up one day and decided to code a database
 
 Q: Is this vibecoded?
 
-A: No, I don't vibecode this project. I only use AI as a tool, not the coder. Sometimes I do have to use it more than other times though.
+A: No, I don't vibecode this project. I only use AI as a tool, not the coder. Sometimes I do have to use it more than other times though.<br>I will be honest, the most I have used it is honestly for finding bugs, most of the time I would fix it myself.
 
 ---------------------
